@@ -106,9 +106,6 @@ async def process(m: Message, prompt: str, img_path: str | None, bot: Bot, uid: 
         return await m.answer("Сначала подтверди возраст: /start")
     if LORAS[lora][1] and not img_path:
         return await m.answer(f"LoRA «{lora}» работает с фото. Пришли картинку с подписью-описанием.")
-    refusal = check_request(prompt, lora, has_image=bool(img_path))
-    if refusal:
-        return await m.answer(refusal, parse_mode="HTML")
     if uid in busy:
         return await m.answer("⏳ Предыдущая генерация ещё идёт.")
 
