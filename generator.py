@@ -3,7 +3,7 @@ import asyncio
 
 from gradio_client import Client, handle_file
 
-from config import HF_TOKEN, LORAS, SIZES, SPACE_ID
+from config import LORAS, SIZES, SPACE_ID
 
 _client: Client | None = None
 _lock = asyncio.Lock()
@@ -13,7 +13,7 @@ async def get_client() -> Client:
     global _client
     async with _lock:
         if _client is None:
-            _client = await asyncio.to_thread(Client, SPACE_ID, token=HF_TOKEN)
+            _client = await asyncio.to_thread(Client, SPACE_ID)
         return _client
 
 
