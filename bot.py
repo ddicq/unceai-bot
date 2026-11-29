@@ -13,7 +13,6 @@ from aiogram.types import BotCommand, CallbackQuery, FSInputFile, Message
 import texts
 from config import (BOT_NAME, BOT_TOKEN, GENERATION_TIMEOUT, LORA_NAMES, LORAS,
                     PROGRESS_STEP, EXAMPLES)
-from filters import check_request
 from generator import get_client, run_generation
 from keyboards import (MENU_BTNS, adult_kb, examples_kb, reply_menu, result_kb,
                        settings_kb)
