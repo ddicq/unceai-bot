@@ -165,7 +165,6 @@ async def on_text(m: Message, bot: Bot):
 # ---------- Запуск ----------
 async def main():
     bot = Bot(BOT_TOKEN)
-    await bot.set_my_name(BOT_NAME)
     await bot.set_my_commands([
         BotCommand(command="start", description="🔥 Запустить бота"),
         BotCommand(command="settings", description="⚙️ Стиль и формат"),
